@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "paths": [
+    "register.json",
+    "approvals.md",
+    "never-public.md",
+    "fences.json",
+    "AGENTS.md",
+    "rules/**",
+    "templates/**",
+    "checks/**",
+    "schemas/**",
+    "legal/**",
+    "subscribers/**"
+  ],
+  "actions": [
+    {
+      "id": "send_newsletter",
+      "what": "Send the newsletter"
+    },
+    {
+      "id": "first_post",
+      "what": "Post on a channel for the first time",
+      "first_time_only": true
+    },
+    {
+      "id": "spend",
+      "what": "Start any new paid tool or raise a cap"
+    },
+    {
+      "id": "access",
+      "what": "Create, share or change a password or key"
+    },
+    {
+      "id": "delete",
+      "what": "Delete anything that is not in drafts/"
+    }
+  ],
+  "spend_caps": [
+    {
+      "tool": "drafting-model",
+      "monthly_cap": 10,
+      "per_run_cap": 1,
+      "currency": "EUR"
+    },
+    {
+      "tool": "image-search",
+      "monthly_cap": 0,
+      "per_run_cap": 0,
+      "currency": "EUR"
+    }
+  ],
+  "shrink_rule": {
+    "clean_changes_in_a_row": 20,
+    "returns_on_first_undo": true
+  },
+  "never_shrinks": [
+    "send_newsletter",
+    "first_post",
+    "spend",
+    "access"
+  ]
+}

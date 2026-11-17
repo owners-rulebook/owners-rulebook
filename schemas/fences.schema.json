@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Fences",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "paths",
+    "actions",
+    "spend_caps"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "paths": {
+      "type": "array",
+      "description": "Glob patterns of files only the owner may change (legal/** means everything in legal/)",
+      "items": {
+        "type": "string"
+      }
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "what"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "what": {
+            "type": "string"
+          },
+          "first_time_only": {
+            "type": "boolean",
+            "description": "true when only the first time per channel needs the owner"
+          },
+          "second_opinion_ok": {
+            "type": "boolean",
+            "description": "true when a second agent's agreement can stand in for the owner's yes"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "spend_caps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "tool",
+          "monthly_cap",
+          "per_run_cap",
+          "currency"
+        ],
+        "properties": {
+          "tool": {
+            "type": "string"
+          },
+          "monthly_cap": {
+            "type": "number",
+            "minimum": 0
+          },
+          "per_run_cap": {
+            "type": "number",
+            "minimum": 0
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "shrink_rule": {
+      "type": "object",
+      "properties": {
+        "clean_changes_in_a_row": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "returns_on_first_undo": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "never_shrinks": {
+      "type": "array",
+      "description": "Action ids that never leave the fence",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false
+}

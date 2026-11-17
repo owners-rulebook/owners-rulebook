@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "owner": "Mira (a made-up example)",
+  "decisions": [
+    {
+      "key": "newsletter.cadence",
+      "status": "approved",
+      "value": {
+        "every": "week",
+        "day": "Thursday",
+        "max_words": 600,
+        "drafts_folder": "drafts/"
+      },
+      "rule": "One newsletter a week, on Thursday, under 600 words. Agents draft it on Tuesday into drafts/; Mira reads and sends it herself.",
+      "do_not_reask": true,
+      "review_condition": "owner_revision",
+      "decided_at": "2026-01-12",
+      "source": "Mira, 12 Jan: \"Thursdays, short, and I press send myself.\""
+    },
+    {
+      "key": "studio.reply_window",
+      "status": "approved",
+      "value": {
+        "replies_within_days": 3,
+        "drafts_only": true
+      },
+      "rule": "Agents draft replies to studio questions within three days. Mira sends every reply herself.",
+      "do_not_reask": true,
+      "review_condition": "owner_revision",
+      "decided_at": "2026-01-20"
+    },
+    {
+      "key": "content.photo_source",
+      "status": "approved",
+      "value": {
+        "allowed": [
+          "own_photos",
+          "licensed_stock"
+        ],
+        "generated_images": false
+      },
+      "rule": "Use Mira's own photos first, licensed stock second. No generated images.",
+      "do_not_reask": true,
+      "review_condition": "owner_revision",
+      "decided_at": "2026-02-03"
+    },
+    {
+      "key": "reporting.weekly_summary",
+      "status": "approved",
+      "value": {
+        "day": "Monday",
+        "from": "receipts.jsonl",
+        "template": "templates/weekly-summary.md"
+      },
+      "rule": "Agents write the weekly summary every Monday from the receipts, using the template. Mira reads it; nothing in it is sent anywhere.",
+      "do_not_reask": true,
+      "review_condition": "owner_revision",
+      "decided_at": "2026-01-12"
+    },
+    {
+      "key": "owner.urgent_channel",
+      "status": "approved",
+      "value": {
+        "channel": "text message"
+      },
+      "rule": "Only for something down, leaking or losing money now: one short text message to Mira. Everything else waits for the weekly summary.",
+      "do_not_reask": true,
+      "review_condition": "owner_revision",
+      "decided_at": "2026-01-12"
+    },
+    {
+      "key": "workshops.waitlist",
+      "status": "pending",
+      "value": null,
+      "rule": "Not decided. Agents file a decision packet if a task needs it.",
+      "do_not_reask": false,
+      "review_condition": "owner_revision",
+      "decided_at": "2026-02-20"
+    }
+  ]
+}

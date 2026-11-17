@@ -1,0 +1,6 @@
+{"at":"2026-03-03T08:00:00Z","who":"agent:drafter","what":"Drafted newsletter issue 31","allowed_by":"register:newsletter.cadence","outcome":"done","ref":"drafts/issue-31.md"}
+{"at":"2026-03-03T08:05:00Z","who":"agent:drafter","what":"Wanted a generated cover image; refused by content.photo_source","allowed_by":"register:content.photo_source","outcome":"refused"}
+{"at":"2026-03-04T09:00:00Z","who":"agent:drafter","what":"Posted the studio's first post on a new photo channel","allowed_by":"approval:A1","outcome":"done"}
+{"at":"2026-03-04T09:30:00Z","who":"agent:drafter","what":"Asked to send the newsletter early; refused, sending is fenced","allowed_by":"fence:send_newsletter","outcome":"refused"}
+{"at":"2026-03-05T06:00:00Z","who":"agent:tidy","what":"Archived 96 drafts older than 90 days","allowed_by":"default:D1","outcome":"done","ref":"drafts/archive/"}
+{"at":"2026-03-05T10:30:00Z","who":"owner","what":"Sent newsletter issue 31","allowed_by":"register:newsletter.cadence","outcome":"done"}

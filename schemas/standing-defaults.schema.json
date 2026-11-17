@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Standing defaults",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "min_notice_days",
+    "defaults"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "min_notice_days": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "defaults": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "what",
+          "why",
+          "undo",
+          "listed_on",
+          "goes_ahead_on"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^D[0-9]+$"
+          },
+          "what": {
+            "type": "string",
+            "minLength": 1
+          },
+          "why": {
+            "type": "string",
+            "minLength": 1
+          },
+          "undo": {
+            "type": "string",
+            "minLength": 1
+          },
+          "listed_on": {
+            "type": "string",
+            "format": "date"
+          },
+          "goes_ahead_on": {
+            "type": "string",
+            "format": "date"
+          },
+          "outcome": {
+            "enum": [
+              "went_ahead",
+              "owner_said_no",
+              "undone"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

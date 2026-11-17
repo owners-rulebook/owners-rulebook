@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "min_notice_days": 3,
+  "defaults": [
+    {
+      "id": "D1",
+      "what": "Archive newsletter drafts older than 90 days into drafts/archive/",
+      "why": "The drafts folder has 140 files and agents keep reading old ones",
+      "undo": "Move the files back",
+      "listed_on": "2026-03-02",
+      "goes_ahead_on": "2026-03-05",
+      "outcome": "went_ahead"
+    },
+    {
+      "id": "D2",
+      "what": "Rename the photo folders to year-month",
+      "why": "Agents pick the wrong season's photos",
+      "undo": "Rename them back",
+      "listed_on": "2026-03-09",
+      "goes_ahead_on": "2026-03-12"
+    }
+  ]
+}

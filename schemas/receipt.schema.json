@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Receipt (one JSON object per line of receipts.jsonl)",
+  "type": "object",
+  "required": [
+    "at",
+    "who",
+    "what",
+    "allowed_by",
+    "outcome"
+  ],
+  "properties": {
+    "at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "who": {
+      "type": "string",
+      "pattern": "^(owner|agent:[a-z0-9-]+)$"
+    },
+    "what": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "allowed_by": {
+      "type": "string",
+      "pattern": "^(register|default|packet|approval|review|fence):[A-Za-z0-9._-]+$"
+    },
+    "outcome": {
+      "enum": [
+        "done",
+        "refused",
+        "failed",
+        "undone"
+      ]
+    },
+    "ref": {
+      "type": "string"
+    },
+    "cost": {
+      "type": "number",
+      "minimum": 0,
+      "description": "What the action spent, in the currency of its spend cap"
+    }
+  },
+  "additionalProperties": false
+}

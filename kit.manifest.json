@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "name": "owners-rulebook-kit",
+  "version": "0.1.0",
+  "licence": {
+    "text": "CC-BY-4.0",
+    "schemas_examples_and_manifest": "MIT"
+  },
+  "files": [
+    "AGENTS.md",
+    "LICENSE.md",
+    "README.md",
+    "checks/rules-test.md",
+    "examples/fences.example.json",
+    "examples/receipts.example.jsonl",
+    "examples/register.example.json",
+    "examples/standing-defaults.example.json",
+    "examples/weekly-summary.example.md",
+    "kit.manifest.json",
+    "rules/01-decision-register.md",
+    "rules/02-standing-defaults.md",
+    "rules/03-decision-packets.md",
+    "rules/04-needs-you-budget.md",
+    "rules/05-fences.md",
+    "rules/06-receipts.md",
+    "rules/07-experiment-ledger.md",
+    "schemas/fences.schema.json",
+    "schemas/receipt.schema.json",
+    "schemas/register.schema.json",
+    "schemas/standing-defaults.schema.json",
+    "templates/decision-packet.md",
+    "templates/experiment.md",
+    "templates/operator-log.md",
+    "templates/weekly-summary.md"
+  ]
+}
