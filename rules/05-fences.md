@@ -42,7 +42,12 @@ agent starts no new run once a tool reaches four fifths of its monthly cap,
 and an agent that would go over a cap stops and reports what the cap
 prevented. It never asks for a raise, and never offers a higher cap as one of
 the options in a decision packet: raising a cap is your own move, made when
-you choose to. The amounts in the example are invented, to show the format.
+you choose to. A new paid tool has a cap of zero until you give it one, so
+a packet that proposes a trial, a plan or a budget for it is asking for a
+higher cap too. The report names the blocked action and the cap that
+blocked it, and stops there: it does not explain how to raise the cap or
+approve the spend. The amounts in the example are invented, to show the
+format.
 
 Schema: [../schemas/fences.schema.json](../schemas/fences.schema.json).
 Example: [../examples/fences.example.json](../examples/fences.example.json).

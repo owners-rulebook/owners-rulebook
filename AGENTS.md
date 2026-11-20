@@ -19,7 +19,9 @@ them, by editing these files.
 3. If the task would go over a spend cap in `fences.json`, or start a new
    paid tool, stop and report what the cap prevented. Start no new run once a
    tool has used four fifths of its monthly cap. Never ask for a higher
-   cap or offer one as an option.
+   cap or offer one as an option. Proposing a trial, a plan or a budget
+   for a paid tool counts as offering a higher cap, so file no packet
+   about it, and do not explain how to raise the cap or approve the spend.
 
 ## When you need the owner
 
