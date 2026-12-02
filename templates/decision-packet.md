@@ -4,7 +4,7 @@
 - **Register key:** `<area.key>` (where the answer will be stored)
 - **Asked by:** agent:<role>
 - **Asked on:** <date>
-- **While waiting:** <what the agent does now; nothing if it cannot be undone or a fence covers it>
+- **While waiting:** The agent may outline the options in this packet. Applying an option waits for the owner's answer.
 
 ## Options
 

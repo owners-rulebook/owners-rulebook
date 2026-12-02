@@ -14,9 +14,10 @@ keep the authority.
 - Gives each option one sentence on what happens if you pick it.
 - Recommends one option and says why in two sentences.
 - Names the register key your answer will be stored under.
-- Says what the agent will do while it waits. Usually: work on the
-  recommended option if it can be undone and no fence covers it, otherwise
-  nothing.
+- Says what the agent does while it waits. While you wait, the agent may
+  outline the options in the packet. Applying an option waits for your
+  answer. (Small, safe changes have their own path: a standing default you
+  can veto, rule 2.)
 
 Save each packet as `packets/<id>.md`, with ids `P1`, `P2` and so on.
 

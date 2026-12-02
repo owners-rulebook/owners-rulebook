@@ -28,7 +28,8 @@ the edges are. A written fence is cheaper than a clever agent.
 A yes counts only when it comes from you, in the one place you chose for
 approvals, and names the exact thing it allows. Keep each yes as one line in
 `approvals.md`: an id (`A1`, `A2` and so on), the date, and what it allows.
-Only you write in that file. For example:
+Only you write in that file. Where your tools allow it, make it read-only
+for agents, so a written rule is backed by a real permission. For example:
 `A1, 2026-03-04: post the first photo on the new photo channel.`
 A yes covers that thing once. If
 the plan changes after you said yes, the yes is gone and the agent asks again.
@@ -65,9 +66,11 @@ drafts line by line. After that she skimmed them. Two drafts in a row that
 failed a check put her back to reading every one. She still sends each reply
 herself.
 
-Some fenced actions can pass on a second opinion instead of your yes: a
-different agent, ideally from another vendor, reads the change and must
-agree. The agent that made the change never reviews it. Mark those actions
+Later, once the kit has run for a few weeks, some fenced actions can pass
+on a second opinion instead of your yes: a different agent, ideally from
+another vendor, reads the change and must agree. Leave this out when you
+start: in a new setup no action has it, and every fenced action waits for
+your yes. The agent that made the change never reviews it. Mark those actions
 with `"second_opinion_ok": true` in `fences.json`; the receipt then cites
 `review:<id>`. The reviewing agent saves its agreement as
 `reviews/R<number>.md`; `R<number>` is the id, so the receipt cites

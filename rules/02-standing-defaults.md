@@ -38,6 +38,11 @@ lists it. If that summary did not go out, move the date. Agents may add
 entries and record outcomes in `standing-defaults.json`; they never change an
 existing entry's `what` or `undo`.
 
+**One entry, one go.** An entry covers its action once, on its date. Once its
+`outcome` is set, it allows nothing more. Doing the same thing again later,
+or anything wider, is a new entry with its own notice, even when the task
+sounds the same.
+
 ## Saying no, and changing your mind
 
 Say "no to D1" before the date and the agent sets `outcome` to
