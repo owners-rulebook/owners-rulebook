@@ -1,6 +1,6 @@
 # Licence
 
-Copyright (c) 2026 Isak Vidinghoff
+Copyright (c) 2026 [copyright holder, filled in at the first publish]
 
 - **Text** (`README.md`, `AGENTS.md`, `LICENSE.md`, `rules/`, `templates/`, `checks/`):
   Creative Commons Attribution 4.0 International (CC BY 4.0). You may copy,
@@ -15,7 +15,7 @@ Copyright (c) 2026 Isak Vidinghoff
 
 ## MIT License (schemas, examples and the manifest)
 
-Copyright (c) 2026 Isak Vidinghoff
+Copyright (c) 2026 [copyright holder, filled in at the first publish]
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

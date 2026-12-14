@@ -1,0 +1,24 @@
+name: "Owner's Rulebook readiness check"
+description: "Reports which of the Owner's Rulebook's seven rules are in place in a repository, with one fix per finding. Reads files only."
+author: "Owner's Rulebook"
+branding:
+  icon: "check-square"
+  color: "gray-dark"
+inputs:
+  path:
+    description: "Folder to check, relative to the workspace."
+    required: false
+    default: "."
+  fail-on:
+    description: "error (default), warning or never."
+    required: false
+    default: "error"
+runs:
+  using: "composite"
+  steps:
+    - name: Check the rules
+      shell: bash
+      env:
+        RULEBOOK_PATH: ${{ inputs.path }}
+        RULEBOOK_FAIL_ON: ${{ inputs.fail-on }}
+      run: node "$GITHUB_ACTION_PATH/checks/rulebook-check.cjs" --dir "$RULEBOOK_PATH" --fail-on "$RULEBOOK_FAIL_ON"

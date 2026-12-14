@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "name": "owners-rulebook-kit",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "licence": {
     "text": "CC-BY-4.0",
     "schemas_examples_and_manifest": "MIT"
@@ -10,6 +10,8 @@
     "AGENTS.md",
     "LICENSE.md",
     "README.md",
+    "action.yml",
+    "checks/rulebook-check.cjs",
     "checks/rules-test.md",
     "examples/fences.example.json",
     "examples/receipts.example.jsonl",

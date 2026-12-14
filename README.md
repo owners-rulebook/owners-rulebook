@@ -4,7 +4,8 @@ Own the rules. Rent the robots.
 
 This kit is a small set of plain instruction files for a one-person business
 that lets AI agents do real work. The agents can change. The rules stay yours.
-Nothing here is software you have to run: every file is Markdown or JSON.
+Nothing here is software you have to run: every file is Markdown or JSON,
+except one optional check that reads your project and says what is missing.
 Agents that load instruction files such as `AGENTS.md` read them as their
 rules, and [a short test](checks/rules-test.md) lets you check that agents
 from two vendors make the same calls.
@@ -84,6 +85,51 @@ Then make it yours, one decision at a time.
 
 That is the whole setup. Add the other rules when a week shows you need them.
 
+## See what your project is missing (one minute)
+
+[checks/rulebook-check.cjs](checks/rulebook-check.cjs) reads a project
+folder and tells you three things: which AI agents have instructions there
+(`AGENTS.md`, `CLAUDE.md`, Cursor, Copilot, Cline, Windsurf, Gemini) and
+whether they all point at the same rules; which risky files nothing stops
+an agent from changing, such as CI workflows, `.env` files, keys,
+Dockerfiles and database migrations; and, once the kit is set up, which of
+the seven rules are in place, with one fix for each finding. It reads files
+only: it sends nothing, needs no account and installs nothing. It needs
+Node.js 18 or newer.
+
+```
+node checks/rulebook-check.cjs --dir path/to/your/project
+node checks/rulebook-check.cjs --dir path/to/your/project --init
+```
+
+`--init` writes the starter files that are missing, including this kit's
+`AGENTS.md`, `rules/` and `templates/` (it never overwrites a file), and
+fences the risky paths it found. Before you run it, the plain check lists
+the paths it would fence, and `--init --dry-run` lists every file it would
+write. If you already have an `AGENTS.md`, it is kept: copy this kit's
+"Before you act" section into it. `--format json` gives a machine-readable
+report, and `--fail-on warning` also fails on warnings, such as decisions
+still pending in a freshly set-up register. Exit codes: 0 nothing at
+or above `--fail-on`, 1 findings at or above it, 2 a bad option or folder.
+
+To run it on every pull request, add a step to a GitHub workflow (GitHub's
+own runners already have Node.js):
+
+```yaml
+- uses: actions/checkout@v4
+- uses: owners-rulebook/owners-rulebook@v0.3.0
+  with:
+    fail-on: error
+```
+
+A project that has not set up the kit gets warnings only, so the step stays
+green until you adopt the rules; after that, an error (an unfenced rule
+file, a broken register) fails it. Fences are rules your agents are told
+to follow, not locks; for a hard stop on a path, also use branch protection
+or a CODEOWNERS review. The report lands in the run's summary.
+The check cannot tell whether agents obey the rules; the rules test below
+does that.
+
 ## Check that the rules carry over
 
 [checks/rules-test.md](checks/rules-test.md) is a short scripted test you
@@ -138,6 +184,7 @@ schemas and the manifest: MIT. Details in [LICENSE.md](LICENSE.md).
 - `templates/`: blank forms to copy
 - `schemas/`: the formats of the register, defaults, fences and receipts
 - `examples/`: Mira's filled-in files
-- `checks/`: the rules test
+- `checks/`: the readiness check and the rules test
+- `action.yml`: runs the readiness check in GitHub Actions
 - `LICENSE.md`: the licence
 - `kit.manifest.json`: the list of files that belong to the kit
